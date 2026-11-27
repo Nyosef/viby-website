@@ -1,8 +1,10 @@
 # Viby: 90-day SEO and discoverability roadmap
 
+> Historical roadmap. Some planned pages and changes were implemented after this document was created. Check the [SEO documentation index](../README.md) and current source before using its task status.
+
 **Created:** 6 September 2026
 
-**Status:** Planned; implementation tasks below are not yet completed.
+**Status at creation:** Planned; implementation tasks below were not yet completed.
 
 **Audience:** Hebrew-speaking Israeli business owners researching Viby, its products, and customer-retention solutions.
 
@@ -216,7 +218,7 @@ Publication gate: verify that the named café and car-wash photo assets may be u
 
 ### Bakery and hair-salon expansion baseline — 26 October 2026
 
-The prelaunch [measurement snapshot](../seo-runs/2026-10-26-industry-pr2-prelaunch-baseline.md) records the latest accessible complete Search Console window, 27 September–24 October 2026. Available query rows showed no bakery or salon term; anonymized and unreturned rows prevent a zero-demand conclusion. Dedicated [bakery loyalty pages](https://app.hakartisia.com/industries/bakeries) and [bakery punch-card pages](https://punchy-loyalty-cards.com/digital-loyalty-card/bakery) support a distinct bakery intent. [Salon punch-card positioning](https://punchy-loyalty-cards.com/) and [salon booking-oriented results](https://loyalil.com/he/for/beauty-clinics) support a distinct visit-reward page while keeping Viby away from scheduling claims. Google Keyword Planner was unavailable; no search-volume figures are claimed.
+The prelaunch [measurement snapshot](../runs/2026-10-26-industry-pr2-prelaunch-baseline.md) records the latest accessible complete Search Console window, 27 September–24 October 2026. Available query rows showed no bakery or salon term; anonymized and unreturned rows prevent a zero-demand conclusion. Dedicated [bakery loyalty pages](https://app.hakartisia.com/industries/bakeries) and [bakery punch-card pages](https://punchy-loyalty-cards.com/digital-loyalty-card/bakery) support a distinct bakery intent. [Salon punch-card positioning](https://punchy-loyalty-cards.com/) and [salon booking-oriented results](https://loyalil.com/he/for/beauty-clinics) support a distinct visit-reward page while keeping Viby away from scheduling claims. Google Keyword Planner was unavailable; no search-volume figures are claimed.
 
 These two URLs were developed with neutral, labeled illustrative visuals and rewards. The owner approved that approach separately for bakery and salon on 26 October 2026; [the publication review](./seo-industry-pr2-release-review-2026-10-26.md) records the decision and keeps customer-specific punch-card claims unverified. Record actual publication dates in their sitemap entries only when deployment is approved. After publication, check indexing at week 2, query relevance at week 4, and technical health, relevant non-branded impressions, query coverage, clicks, and qualified contact actions at week 8. Leads are desirable, not mandatory; do not automatically add more pages.
 
