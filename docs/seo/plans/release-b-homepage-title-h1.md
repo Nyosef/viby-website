@@ -1,6 +1,6 @@
 # Release B — homepage title and H1
 
-Release B now ships together with Release A (content, FAQ, schema, images, links). The original plan held B back to protect `כרטיסייה דיגיטלית לעסק` on `/`. The final title keeps that phrase first, exactly where it was. The old H1, the slogan, contained neither phrase, so no existing signal is removed. The Search Console baseline (`seo-runs/2026-10-30-homepage-release-a-baseline.md`) returned no query rows, so a data gate could not have been met.
+Release B now ships together with Release A (content, FAQ, schema, images, links). The original plan held B back to protect `כרטיסייה דיגיטלית לעסק` on `/`. The final title keeps that phrase first, exactly where it was. The old H1, the slogan, contained neither phrase, so no existing signal is removed. The [Search Console baseline](../runs/2026-10-30-homepage-release-a-baseline.md) returned no query rows, so a data gate could not have been met.
 
 ## What shipped
 
@@ -17,7 +17,7 @@ Use the best evidence available, in this order:
 
 1. **Exact query/page rows.** Property `sc-domain:joinviby.co.il`, Search type **Web**, page `https://joinviby.co.il/`, latest complete seven days. Use a row only when it has at least **10 impressions**.
 2. **Phrase family trend.** When the exact rows are missing, use the regex query filter `כרטיסי.*דיגיט|כרטיס ניקוב` on page `/`. Rare queries are anonymized individually but often appear together. Use this for direction only, not position.
-3. **Manual ranking check.** Run it weekly whenever option 1 has no qualifying row. Search `כרטיסייה דיגיטלית לעסק` and `כרטיסיות ניקוב דיגיטליות` on google.co.il. Use a logged-out incognito window, the same location and the same device every time. Record the position of `/` and save a dated screenshot under `seo-runs/`.
+3. **Manual ranking check.** Run it weekly whenever option 1 has no qualifying row. Search `כרטיסייה דיגיטלית לעסק` and `כרטיסיות ניקוב דיגיטליות` on google.co.il. Use a logged-out incognito window, the same location and the same device every time. Record the position of `/` and save a dated screenshot under `docs/seo/runs/`.
 
 A low-cost rank tracker set to Google Israel in Hebrew can replace option 3. Use it if one is subscribed.
 

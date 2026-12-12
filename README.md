@@ -43,8 +43,9 @@ The report starts the production build locally and checks every canonical route,
 metadata uniqueness, JSON-LD, sitemap and robots behavior, legacy query redirects,
 404 indexing, and internal links.
 
-Archived SEO audits, dated production checks, and the comparison scorecard are in
-[seo-runs](seo-runs/README.md).
+The [SEO documentation index](docs/seo/README.md) brings together the roadmap,
+operating runbook, historical audits, release records, and dated measurements.
+The [current SEO plan](plans/current-ongoing/seo.md) ranks the next work and tracks its status.
 
 ## Legal website publication
 

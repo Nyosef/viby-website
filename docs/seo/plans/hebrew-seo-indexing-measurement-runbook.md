@@ -1,5 +1,7 @@
 # Hebrew SEO indexing and measurement runbook
 
+> Operating procedure written for the earlier nine-route site. Check the [SEO documentation index](../README.md) and current [sitemap](../../../src/app/sitemap.ts) for the present route set before following route-count examples.
+
 - **Owner:** Viby marketing/product owner
 - **Technical owner:** Viby website maintainer
 - **Started:** 17 August 2026

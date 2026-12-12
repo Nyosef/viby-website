@@ -18,7 +18,7 @@ The bakery and salon pages each use one H1, a hero plus three short sections, on
 
 ## Keyword ownership and evidence
 
-The homepage retains generic Hebrew digital punch-card intent. `/industries/bakeries` targets `כרטיסייה דיגיטלית למאפייה`; `/industries/hair-salons` targets `כרטיסייה דיגיטלית למספרה`. The salon page addresses earned rewards for completed eligible visits, without promising booking or prepaid services. The English café page addresses digital punch-card loyalty for cafés in Israel, provider comparison criteria, and pricing under the requested unchanged slug. Its H1 is a natural sentence close to the original keyword string. The [prelaunch snapshot](../seo-runs/2026-10-26-industry-pr2-prelaunch-baseline.md) records available Search Console query evidence and the absence of Keyword Planner volume data.
+The homepage retains generic Hebrew digital punch-card intent. `/industries/bakeries` targets `כרטיסייה דיגיטלית למאפייה`; `/industries/hair-salons` targets `כרטיסייה דיגיטלית למספרה`. The salon page addresses earned rewards for completed eligible visits, without promising booking or prepaid services. The English café page addresses digital punch-card loyalty for cafés in Israel, provider comparison criteria, and pricing under the requested unchanged slug. Its H1 is a natural sentence close to the original keyword string. The [prelaunch snapshot](../runs/2026-10-26-industry-pr2-prelaunch-baseline.md) records available Search Console query evidence and the absence of Keyword Planner volume data.
 
 ## Changed files
 

@@ -19,4 +19,4 @@ The page totals cover all visible and anonymized queries and do not establish a 
 
 Release B remains on hold until its separate gate is met: a latest complete seven-day query/page window with at least 10 impressions for `כרטיסייה דיגיטלית לעסק` on `/` and average position #3 or better.
 
-**Update, 30 October 2026:** Release B was combined with Release A. The title keeps `כרטיסייה דיגיטלית לעסק` first, and the old slogan H1 contained neither phrase, so nothing protected was removed. Monitoring and rollback rules are in `plans/seo/release-b-homepage-title-h1.md`.
+**Update, 30 October 2026:** Release B was combined with Release A. The title keeps `כרטיסייה דיגיטלית לעסק` first, and the old slogan H1 contained neither phrase, so nothing protected was removed. Monitoring and rollback rules are in the [Release B record](../plans/release-b-homepage-title-h1.md).

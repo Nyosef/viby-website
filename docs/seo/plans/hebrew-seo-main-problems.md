@@ -1,10 +1,12 @@
 # Hebrew SEO: Current Situation and Main Problems
 
+> Historical audit and delivery tracker. Its status and route counts reflect the August–September review, not the current site. Start at the [SEO documentation index](../README.md) for the current repository overview.
+
 **Audit date:** 12 August 2026  
 **Website:** `https://joinviby.co.il`  
 **Scope:** Hebrew organic-search readiness for the public marketing website  
 
-**Status:** Living SEO problem and delivery tracker
+**Status:** Historical SEO problem and delivery tracker
 
 **Last updated:** 6 September 2026
 
