@@ -52,6 +52,7 @@ export function SiteFooter({ activeServiceId }: { activeServiceId?: ServiceId })
             <Link href="/how-it-works">איך Viby עובדת</Link>
             <Link href="/about">אודות וייבי</Link>
             <Link href="/customer-retention">מועדון לקוחות דיגיטלי לעסקים</Link>
+            <Link href="/pricing">מחירים</Link>
             <Link href={blackFridayPath}>מבצעי בלאק פריידי לכרטיסיות ניקוב דיגיטליות</Link>
             <Link href="/business-faq">שאלות נפוצות לעסקים</Link>
             <Link href="/support">תמיכה</Link>

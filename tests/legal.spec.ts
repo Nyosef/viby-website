@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { privacyRelease, termsRelease } from "../src/lib/legal-release";
 
 async function storeChoice(page: Page, value: "granted" | "denied" = "denied") {
   await page.addInitScript((value) => localStorage.setItem("viby-analytics-consent", JSON.stringify({ version: 1, value, savedAt: Date.now() })), value);
@@ -65,7 +66,7 @@ test("secondary-page headers keep their logo, navigation and action in one deskt
   }
 });
 
-for (const [path, total] of [["/", "237"], ["/smart-wheel", "147"], ["/digital-wallet", "147"], ["/viby-rate", "147"], ["/viby-tap", "147"], ["/viby-up", null]] as const) {
+for (const [path, total] of [["/", "237"], ["/smart-wheel", "237"], ["/digital-wallet", "237"], ["/viby-rate", "237"], ["/viby-tap", "237"], ["/viby-up", null]] as const) {
   test(`${path}: minimum, total price, sign and delivery agree`, async ({ page }) => {
     await storeChoice(page);
     await page.goto(path);
@@ -195,7 +196,7 @@ for (const [key, version, oldDate] of [["terms", "2026-07-02", "02.07.2026"], ["
   test(`${key}: stable sections, printable text and excluded immutable archive`, async ({ page, request }) => {
     await storeChoice(page);
     await page.goto(`/${key}`);
-    await expect(page.locator(".legal-version")).toContainText("2026-10-21");
+    await expect(page.locator(".legal-version")).toContainText(key === "terms" ? termsRelease.version : privacyRelease.version);
     await expect(page.locator(".legal-document")).toContainText("055-263-9957");
     await expect(page.locator(".legal-document")).not.toContainText("עוסק פטור");
     await expect(page.locator(".legal-document")).not.toContainText("לא נגבה מע״מ");
@@ -255,7 +256,7 @@ for (const key of ["terms", "privacy"] as const) {
     await storeChoice(page);
     await page.goto(`/${key}`);
     const sitemap = await (await request.get("/sitemap.xml")).text();
-    await expect(page.getByRole("link", { name: "לגרסה הקודמת" })).toHaveAttribute("href", `/${key}/versions/2026-10-19`);
+    await expect(page.getByRole("link", { name: "לגרסה הקודמת" })).toHaveAttribute("href", `/${key}/versions/${key === "terms" ? "2026-10-21" : "2026-10-19"}`);
     for (const [version, date] of [["2026-10-19", "19.10.2026"], ["2026-10-08", "08.10.2026"]] as const) {
       const response = await page.goto(`/${key}/versions/${version}`);
       expect(response?.status()).toBe(200);
@@ -273,6 +274,35 @@ for (const key of ["terms", "privacy"] as const) {
     }
   });
 }
+
+test("single-price Terms are a new version; 2026-10-21 Terms and current Privacy stay unchanged", async ({ page, request }) => {
+  await storeChoice(page);
+  expect(termsRelease.version).not.toBe("2026-10-21");
+  expect(privacyRelease.version).toBe("2026-10-21");
+
+  await page.goto("/terms");
+  const pricing = page.locator("#terms-8");
+  await expect(pricing).toContainText("לכל כלי בעל מחיר קבוע: החל מ־79 ₪ לחודש לכלי; החל מ־237 ₪ עבור המנוי לתקופה הראשונית.");
+  await expect(pricing).not.toContainText("מחיר הכרטיסייה הוא");
+  await expect(pricing).not.toContainText("49 ₪");
+
+  const archive = await page.goto("/terms/versions/2026-10-21");
+  expect(archive?.status()).toBe(200);
+  expect(archive?.headers()["x-robots-tag"]).toContain("noindex");
+  await expect(page.locator(".legal-version")).toContainText("2026-10-21");
+  await expect(page.locator("#terms-8")).toContainText("לכלי אחר בעל מחיר קבוע: החל מ־49 ₪ לחודש לכלי; החל מ־147 ₪ עבור המנוי לתקופה הראשונית.");
+  await expect(page.getByRole("link", { name: "למסמך העדכני" })).toHaveAttribute("href", "/terms");
+
+  await page.goto("/privacy");
+  await expect(page.locator(".legal-version")).toContainText("2026-10-21");
+  expect((await request.get("/privacy/versions/2026-10-21")).status()).toBe(200);
+
+  const current = await (await request.get("/api/legal/current")).json();
+  expect(current.terms.version).toBe(termsRelease.version);
+  expect(current.privacy.version).toBe("2026-10-21");
+  expect((await request.get(`/api/legal/embedded/terms/2026-10-21`)).status()).toBe(200);
+  expect((await request.get(`/api/legal/embedded/terms/${termsRelease.version}`)).status()).toBe(200);
+});
 
 test("UP demo keeps the original opening and happy path, with the revised attention reply and ticket cue", async ({ page }) => {
   await storeChoice(page);

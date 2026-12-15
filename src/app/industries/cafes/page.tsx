@@ -89,7 +89,7 @@ export default function CafesPage() {
       <section className={`${styles.finalSection} ${styles.shell}`} aria-labelledby="coffee-contact">
         <h2 id="coffee-contact">נראה איך זה יעבוד אצלכם</h2>
         <p>ספרו לנו איך נראים הביקורים בבית הקפה או בעגלת הקפה שלכם. נוכל להראות כרטיסייה שמתאימה לקצב השירות ולהטבה שתרצו להציע, בלי להניח שכל עסק עובד באותה הדרך.</p>
-        <p>ב־Viby הצוות מאשר קנייה מזכה, והכרטיסייה נשמרת בארנק הדיגיטלי. המחיר מתחיל ב־{monthlyPrice("punch-card")} ₪ לחודש, עם התחייבות ראשונית ל־{commercialTerms.initialMonths} חודשים; משלוח ותוספות מאושרות מתומחרים בנפרד. <Link href="/customer-retention#pricing-title">לפרטי התמחור וההתאמה</Link>.</p>
+        <p>ב־Viby הצוות מאשר קנייה מזכה, והכרטיסייה נשמרת בארנק הדיגיטלי. המחיר מתחיל ב־{monthlyPrice("punch-card")} ₪ לחודש, עם התחייבות ראשונית ל־{commercialTerms.initialMonths} חודשים; משלוח ותוספות מאושרות מתומחרים בנפרד. <Link href="/pricing">למחירים ולתנאי המנוי</Link>.</p>
         <div className={styles.faqList}>
           <h3>שאלות נפוצות</h3>
           <details>

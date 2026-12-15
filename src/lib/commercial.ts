@@ -11,7 +11,8 @@ export const commercialTerms = {
 } as const;
 
 export function monthlyPrice(service: ServiceId): number | null {
-  return service === "viby-up" ? null : service === "punch-card" ? 79 : 49;
+  // Every fixed-price tool starts at the same monthly price; Viby UP is quoted individually.
+  return service === "viby-up" ? null : 79;
 }
 
 export function subscriptionPriceNotice(service: ServiceId): string {

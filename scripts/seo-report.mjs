@@ -32,6 +32,7 @@ const routes = [
   "/viby-rate",
   "/viby-tap",
   "/viby-up",
+  "/pricing",
   "/customer-retention",
   "/why-customers-dont-return",
   "/black-friday-small-business",
@@ -50,6 +51,7 @@ const routes = [
   "/terms",
   "/privacy",
 ];
+if (routes.length !== 24) throw new Error(`Expected 24 public SEO routes, got ${routes.length}`);
 const productExpectations = [
   {
     path: "/",
@@ -66,7 +68,7 @@ const productExpectations = [
       "מועדון לקוחות חכם לעסקים",
       "כרטיסיית נאמנות דיגיטלית",
       "כרטיסיית נייר",
-      "מה זה כרטיס ניקוב דיגיטלי?",
+      "מה זה כרטיסיית ניקוב דיגיטלית?",
       "כרטיסיית הטבות או כרטיסייה ששולמה מראש?",
       "למה כרטיסיות ניקוב דיגיטליות מחזירות לקוחות",
       "כל מה שחשוב לדעת לפני שבוחרים כרטיסיית ניקוב דיגיטלית",
@@ -108,7 +110,7 @@ const productExpectations = [
     ],
     buyingGuide: {
       definitionHeading: "משחק פרסים דיגיטלי שמחבר בין הקנייה לביקור הבא",
-      price: "החל מ־49 ₪ לחודש",
+      price: "החל מ־79 ₪ לחודש",
       operationalTerms: ["הלקוח סורק ומשחק", "הצוות מאמת את הפרס", "בעל העסק שולט במשחק"],
       compatibilityTerms: ["נפתח בדפדפן", "אינו צריך להוריד אפליקציית Viby"],
       dataTerm: "הלקוח מזין שם ומספר טלפון",
@@ -127,12 +129,14 @@ const productExpectations = [
   {
     path: "/digital-wallet",
     label: "כרטיס מתנה דיגיטלי לעסק",
-    title: "כרטיס מתנה דיגיטלי לעסק | וייבי Viby",
+    title: "כרטיס מתנה דיגיטלי וגיפט קארד לעסק | וייבי Viby",
+    schemaName: "כרטיס מתנה דיגיטלי לעסק",
     h1: "כרטיס מתנה דיגיטלי לעסק שנשמר ישר בטלפון",
     description:
-      "מערכת כרטיסי מתנה דיגיטליים לעסק: מוכרים מתנה או יתרה עם בונוס, ושומרים את הכרטיס ב־Apple Wallet או Google Wallet — בלי אפליקציה.",
+      "מערכת כרטיסי מתנה דיגיטליים וגיפט קארד לעסק: מוכרים מתנה או יתרה עם בונוס, ושומרים את הכרטיס ב־Apple Wallet או Google Wallet — בלי אפליקציה.",
     primaryIntent: "כרטיס מתנה דיגיטלי לעסק",
     requiredVisibleTerms: [
+      "גיפט קארד לעסק: כרטיס מתנה נטען בארנק הדיגיטלי",
       "מערכת כרטיסי מתנה לעסק",
       "יתרה עם בונוס",
       "Apple Wallet",
@@ -140,7 +144,7 @@ const productExpectations = [
     ],
     buyingGuide: {
       definitionHeading: "מערכת למכירת מתנות ויתרה דיגיטלית לעסק",
-      price: "החל מ־49 ₪ לחודש",
+      price: "החל מ־79 ₪ לחודש",
       operationalTerms: ["הלקוח קונה ושומר", "הצוות בודק ומממש", "בעל העסק מגדיר"],
       compatibilityTerms: ["Apple Pay", "Google Pay", "Apple Wallet", "Google Wallet"],
       dataTerm: "נשמרים שם ומספר טלפון",
@@ -159,7 +163,9 @@ const productExpectations = [
   {
     path: "/viby-rate",
     label: "כרטיס NFC לביקורות גוגל",
-    title: "כרטיס NFC לביקורות גוגל לעסק | וייבי Viby",
+    title: "כרטיס NFC לביקורות גוגל לעסק – טאפ או QR | וייבי Viby",
+    schemaName: "כרטיס NFC לביקורות גוגל לעסק",
+    metadataDescription: "כרטיס NFC לביקורות גוגל לעסק: הלקוח מצמיד את הטלפון או סורק QR ומגיע ישר לכתיבת ביקורת ב־Google. החל מ־79 ₪ לחודש.",
     h1: "כרטיס NFC לביקורות גוגל — טאפ אחד והלקוח מדרג",
     description:
       "כרטיס NFC לביקורות גוגל שמוביל לקוחות ישירות לעמוד הדירוג של העסק ומקצר את הדרך לביקורת אמיתית — בלי חיפוש ובלי הקלדה.",
@@ -171,7 +177,7 @@ const productExpectations = [
     ],
     buyingGuide: {
       definitionHeading: "כרטיס או שלט NFC שמקצר את הדרך לביקורת אמיתית",
-      price: "החל מ־49 ₪ לחודש",
+      price: "החל מ־79 ₪ לחודש",
       operationalTerms: ["הלקוח מצמיד או סורק", "הצוות מזמין לביקורת", "בעל העסק מאשר את היעד"],
       compatibilityTerms: ["NFC עובד בטלפון תואם", "QR משמש חלופה", "בסוללה או בטעינה"],
       dataTerm: "אינו נדרש להירשם ל־Viby",
@@ -199,7 +205,7 @@ const productExpectations = [
     disallowedVisibleTerms: ["כרטיס ביקור דיגיטלי"],
     buyingGuide: {
       definitionHeading: "שלט NFC ועמוד קישורים שמחברים את העסק לטלפון",
-      price: "החל מ־49 ₪ לחודש",
+      price: "החל מ־79 ₪ לחודש",
       operationalTerms: ["הלקוח מצמיד ובוחר", "הצוות רק מציג את השלט", "בעל העסק שולט בתוכן"],
       compatibilityTerms: ["NFC עובד בטלפון תואם", "QR נפתח באמצעות המצלמה", "אינו צריך להוריד אפליקציית Viby"],
       dataTerm: "אין צורך להירשם ל־Viby",
@@ -226,9 +232,12 @@ const guidedSetupPromise =
   "לאחר קבלת פרטי העסק, ההרשאות והאישורים הנדרשים, Viby מפעילה את השירות הדיגיטלי תוך עד 3 ימי עסקים. ימי עסקים: ראשון–חמישי, למעט חגים בישראל. ייצור השלט והמשלוח מתואמים בנפרד.";
 const commercialLastModified = "2026-10-08";
 const r1LastModified = "2026-11-01";
-const legalReleaseLastModified = "2026-10-21";
+// Keep in sync with termsRelease and privacyRelease in src/lib/legal-release.ts.
+const releaseLastModified = "2026-12-15";
+const termsLastModified = releaseLastModified;
+const privacyLastModified = "2026-10-21";
 const aboutLastModified = "2026-10-20";
-const customerRetentionLastModified = "2026-11-18";
+const customerRetentionLastModified = releaseLastModified;
 const todayInIsrael = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Asia/Jerusalem",
   year: "numeric",
@@ -236,30 +245,36 @@ const todayInIsrael = new Intl.DateTimeFormat("sv-SE", {
   day: "2-digit",
 }).format(new Date());
 const sitemapLastModifiedByRoute = new Map([
-  ["/", "2026-11-18"],
-  ["/why-customers-dont-return", "2026-11-18"],
-  ["/black-friday-small-business", "2026-11-18"],
+  ["/", releaseLastModified],
+  ["/smart-wheel", releaseLastModified],
+  ["/digital-wallet", releaseLastModified],
+  ["/viby-rate", releaseLastModified],
+  ["/viby-tap", releaseLastModified],
+  ["/why-customers-dont-return", "2026-11-19"],
+  ["/black-friday-small-business", "2026-11-19"],
   // Keep in sync with blackFridayContentUpdatedDate in src/lib/black-friday.ts.
   [blackFridayPath, todayInIsrael <= "2026-11-29" ? "2026-11-18" : "2026-11-30"],
   ["/business-faq", "2026-11-18"],
-  ["/business-faq/free-digital-punch-card", r1LastModified],
+  ["/business-faq/free-digital-punch-card", releaseLastModified],
+  ["/pricing", releaseLastModified],
   ["/business-faq/printable-vs-digital-punch-card", r1LastModified],
-  ["/industries/cafes", "2026-10-26"],
+  ["/industries/cafes", releaseLastModified],
   ["/en/industries/digital-punch-card-loyalty-cafe-israel-providers-pricing-2026", "2026-10-26"],
-  ["/industries/car-washes", "2026-10-30"],
-  ["/industries/bakeries", "2026-10-30"],
-  ["/industries/hair-salons", "2026-10-30"],
+  ["/industries/car-washes", releaseLastModified],
+  ["/industries/bakeries", releaseLastModified],
+  ["/industries/hair-salons", releaseLastModified],
   ["/support", "2026-10-26"],
   ["/how-it-works", r1LastModified],
 ]);
 const aboutTitle = "אודות | וייבי Viby";
 const aboutDescription =
   "הכירו את וייבי (Viby), מערכת ישראלית שמנגישה טכנולוגיה מתקדמת לעסקים קטנים ובינוניים. כרטיסיות דיגיטליות, גלגל מזל, כרטיסי מתנה, NFC וקשרי לקוחות.";
-const customerRetentionTitle = "מועדון לקוחות דיגיטלי לעסקים | וייבי Viby";
+const customerRetentionTitle = "מועדון לקוחות לעסקים קטנים – דיגיטלי ובלי אפליקציה | וייבי Viby";
 const customerRetentionDescription =
-  "מועדון לקוחות דיגיטלי לעסקים: השוו בין כרטיסיות ניקוב, פרסים וכרטיסי מתנה. בדקו עלויות, תהליך הקמה והתאמה לעסק עם וייבי (Viby).";
+  "מועדון לקוחות דיגיטלי לעסקים קטנים, בלי אפליקציה ללקוח: השוו בין כרטיסיות ניקוב, פרסים וכרטיסי מתנה. בדקו עלויות, הקמה והתאמה לעסק עם וייבי (Viby).";
 const editorialExpectations = new Map([
   ["/why-customers-dont-return", {
+    publishedDate: "2026-11-19",
     title: "למה לקוחות לא חוזרים לעסק? איך מחזירים אותם | וייבי Viby",
     h1: "למה הלקוח ההוא לא חזר? מדריך לעסקים קטנים ובינוניים",
     description: "למה לקוחות לא חוזרים לעסק? מדריך מעשי לעסקים קטנים ובינוניים על ביקורים חוזרים, כרטיסיות דיגיטליות וקשר אישי עם לקוחות.",
@@ -267,6 +282,7 @@ const editorialExpectations = new Map([
     socialImage: `${canonicalOrigin}/editorial/why-customers-dont-return-social.webp`,
   }],
   ["/black-friday-small-business", {
+    publishedDate: "2026-11-19",
     title: "בלאק פריידי 2026 לעסקים: 5 רעיונות ללקוחות חוזרים | וייבי Viby",
     h1: "בלאק פריידי 2026 לעסקים קטנים ובינוניים: איך הופכים מבצע ללקוחות שחוזרים?",
     description: "חמישה רעיונות לבלאק פריידי 2026 לעסקים קטנים ובינוניים: הצעות משתלמות, הצטרפות למועדון לקוחות ומדידת ביקורים חוזרים.",
@@ -281,7 +297,7 @@ const faqExpectations = new Map([
     description: "שאלות נפוצות לבעלי עסקים על כרטיסיות ניקוב דיגיטליות, פתרונות חינמיים וכרטיסיות להדפסה. תשובות קצרות שיעזרו לבחור פתרון מתאים לעסק.",
   }],
   ["/business-faq/free-digital-punch-card", {
-    title: "כרטיסייה דיגיטלית בחינם: אפשרויות, מגבלות ומחיר | וייבי Viby",
+    title: "כרטיסיית ניקוב דיגיטלית בחינם? אפשרויות, מגבלות ומחיר | וייבי Viby",
     h1: "האם אפשר לקבל כרטיסייה דיגיטלית בחינם?",
     description: "כרטיסייה דיגיטלית בחינם לעסק: מה אפשר לעשות לבד, מתי צריך מערכת בתשלום, ומה מקבלים בוייבי? הסבר קצר ומחיר התחלתי ברור.",
     terms: ["פתרון חינמי שדורש עבודה ידנית", "79 ₪ לחודש לכלי", "237 ₪ למנוי בתקופה הראשונה", "מחירי המנוי המוצגים", "משלוח בתשלום נפרד"],
@@ -327,7 +343,7 @@ const industryExpectations = new Map([
     photo: "/industries/salon-chair-illustrative.webp",
   }],
 ]);
-const customerRetentionH1 = "מועדון לקוחות דיגיטלי לעסקים: בוחרים את הכלים שמתאימים לעסק שלכם";
+const customerRetentionH1 = "מועדון לקוחות דיגיטלי לעסקים קטנים: בוחרים את הכלים שמתאימים לעסק שלכם";
 const customerRetentionHeadings = [
   "מה זה מועדון לקוחות דיגיטלי?",
   "איזה מודל מועדון לקוחות מתאים לעסק שלכם?",
@@ -448,6 +464,8 @@ async function checkPage(pathname, titles) {
   const html = await response.text();
   assert(response.status === 200, `${pathname}: expected 200, got ${response.status}`);
   assert(!html.includes("עוסק פטור") && !html.includes("לא נגבה מע״מ"), `${pathname}: public page exposes business tax status`);
+  // Every fixed-price tool starts at 79 ₪; the former 49 ₪ / 147 ₪ prices must not reappear.
+  assert(!/(?<![\d.,])(?:49|147)\s*₪|₪\s*(?:49|147)(?![\d.,])/.test(textContent(html)), `${pathname}: retired 49 ₪ / 147 ₪ price is visible`);
   if (pathname === englishCafePath) {
     assert(/<main[^>]+lang="en"[^>]+dir="ltr"/.test(html), `${pathname}: missing English LTR page language`);
   } else {
@@ -612,7 +630,7 @@ async function checkPage(pathname, titles) {
     assert(article?.mainEntityOfPage === expectedCanonical(pathname), `${pathname}: wrong Article main page`);
     assert(article?.headline === expected.h1 && article?.description === expected.description, `${pathname}: wrong Article text`);
     assert(article?.inLanguage === "he-IL", `${pathname}: wrong Article language`);
-    assert(article?.datePublished === "2026-11-18" && article?.dateModified === "2026-11-18", `${pathname}: wrong Article dates`);
+    assert(article?.datePublished === expected.publishedDate && article?.dateModified === expected.publishedDate, `${pathname}: wrong Article dates`);
     assert(article?.image === expected.image, `${pathname}: wrong Article image`);
     assert(article?.author?.["@id"] === `${canonicalOrigin}/#organization` && article?.author?.name === "Viby" && article?.publisher?.["@id"] === `${canonicalOrigin}/#organization`, `${pathname}: wrong author or publisher reference`);
     assert(article?.isPartOf?.["@id"] === `${canonicalOrigin}/#website`, `${pathname}: wrong WebSite reference`);
@@ -623,13 +641,14 @@ async function checkPage(pathname, titles) {
     } else {
       assert(main.includes("black-friday-small-business-hero.webp"), `${pathname}: missing article image`);
     }
-    assert(/<time\b[^>]*datetime="2026-11-18"/i.test(main), `${pathname}: missing visible publication date`);
+    assert(main.includes(`dateTime="${expected.publishedDate}"`) || main.includes(`datetime="${expected.publishedDate}"`), `${pathname}: missing visible publication date`);
     assert(main.includes('data-article-body') && textContent(body).split(/\s+/).length >= 450, `${pathname}: article missing from server HTML`);
     assert(!/ביקורות גוגל|Google Reviews|חמישה כוכבים/.test(textContent(body)), `${pathname}: unwanted reviews advice`);
     assert(/<a\b[^>]*href="\/"[^>]*>כרטיסייה דיגיטלית לעסק<\/a>/.test(body), `${pathname}: missing contextual homepage link`);
     assert(main.includes('href="/viby-up"') && includesIgnoringWhitespace(textContent(main), "הפתרון המלא לנוכחות העסק בגוגל וב־AI"), `${pathname}: wrong Viby UP CTA`);
     if (pathname === "/why-customers-dont-return") {
       assert(body.includes('href="/customer-retention"'), `${pathname}: missing commercial guide link`);
+      assert(!main.includes("תאריך הפרסום בקוד עדיין מוגדר"), `${pathname}: leaked developer note remains`);
     } else {
       assert(body.includes('href="/why-customers-dont-return"'), `${pathname}: missing retention article link`);
       assert(textContent(body).includes("דוגמה להמחשה"), `${pathname}: margin example is not labeled`);
@@ -712,6 +731,8 @@ async function checkPage(pathname, titles) {
       assert(visible.includes(term), `${pathname}: missing industry content ${term}`);
     }
     assert(html.includes(encodeURIComponent(expected.photo)), `${pathname}: missing industry photo`);
+    const industryMain = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+    assert(/<a\b[^>]*href="\/pricing"[^>]*>למחיר/.test(industryMain), `${pathname}: missing contextual pricing link`);
     assert(!/<meta name="robots" content="[^"]*noindex/.test(html), `${pathname}: robots noindex`);
     const nodes = parsedJsonLd.flatMap((document) => document?.["@graph"] ?? [document]);
     const webpage = nodes.find((node) => node?.["@type"] === "WebPage");
@@ -847,6 +868,12 @@ async function checkPage(pathname, titles) {
       for (const href of ["/business-faq/free-digital-punch-card", "/business-faq/printable-vs-digital-punch-card"]) {
         assert(html.includes(`href="${href}"`), `/: missing direct FAQ article link ${href}`);
       }
+      // The footer and related-solutions grid also link to these pages, so match the contextual links themselves.
+      assert(/<a\b[^>]*href="\/pricing"[^>]*>לכל מחירי הכלים<\/a>/.test(html), "/: missing pricing FAQ link");
+      assert(/<a\b[^>]*class="v2-button v2-button-ghost"[^>]*href="\/viby-rate"[^>]*>כרטיס NFC לביקורות גוגל<\/a>/.test(html), "/: missing contextual VibyRate link");
+      const paperFaq = html.match(/<summary>מה ההבדל בין כרטיסיית ניקוב דיגיטלית לכרטיסיית נייר\?<\/summary>([\s\S]*?)<\/details>/)?.[1] ?? "";
+      assert(/<a\b[^>]*href="\/why-customers-dont-return"[^>]*>למה לקוחות לא חוזרים לעסק<\/a>/.test(paperFaq), "/: missing article link beside the paper comparison FAQ");
+      assert(includesIgnoringWhitespace(textContent(html), "הכרטיסייה הדיגיטלית שלכם ישר ל־Apple Wallet ול־Google Wallet"), "/: missing Wallet heading");
     }
     for (const question of buyingGuide?.faqs ?? []) {
       assert(faqQuestions.includes(question), `${pathname}: FAQ question is missing: ${question}`);
@@ -1077,7 +1104,8 @@ async function checkPage(pathname, titles) {
     }
     assert(body.includes('href="/terms#terms-8"'), "/customer-retention: missing verified subscription terms link");
     assert(body.includes('href="/why-customers-dont-return"'), "/customer-retention: missing editorial link");
-    for (const claim of ["החל מ־79 ₪ לחודש", "החל מ־49 ₪ לחודש", "3 חודשים", "הצעה אישית", "עמלות סליקה", "היתרים נדרשים", "הזמנה המאושרת"]) {
+    assert(body.includes('href="/pricing"'), "/customer-retention: missing pricing link");
+    for (const claim of ["החל מ־79 ₪ לחודש", "3 חודשים", "הצעה אישית", "עמלות סליקה", "היתרים נדרשים", "הזמנה המאושרת"]) {
       assert(visible.includes(claim), `/customer-retention: missing approved commercial qualification ${claim}`);
     }
     const contactLinks = matches(body, /<a\b[^>]*href="https:\/\/wa\.me\/[^\"]+"[^>]*>/g).map((match) => match[0]);
@@ -1090,6 +1118,17 @@ async function checkPage(pathname, titles) {
 
   if (productRoutes.has(pathname) || ["/support", "/how-it-works", "/customer-retention"].includes(pathname)) {
     assert(/<a\b[^>]*href="\/about"[^>]*>אודות וייבי<\/a>/.test(html), `${pathname}: missing About footer link`);
+  }
+  if (pathname === "/pricing") {
+    assert(title === "כמה עולה כרטיסייה דיגיטלית לעסק? | וייבי Viby", "/pricing: wrong title");
+    assert(descriptions[0]?.[1] === "כמה עולה כרטיסייה דיגיטלית לעסק? הכירו את המחירים של וייבי (Viby) לכרטיסיות ניקוב דיגיטליות, מועדוני לקוחות וכלים לשימור לקוחות בעסקים קטנים ובינוניים.", "/pricing: wrong description");
+    assert(textContent(headings[0]?.[1] ?? "") === "כמה עולה כרטיסייה דיגיטלית לעסק?", "/pricing: wrong H1");
+    assert(html.includes('href="tel:+972552639957"'), "/pricing: missing phone CTA");
+    assert(html.includes('href="https://wa.me/972552639957?text='), "/pricing: missing prefilled WhatsApp CTA");
+    assert(textContent(html).includes("הפתרון המלא לנוכחות של העסק בגוגל"), "/pricing: missing Viby UP description");
+    assert(matches(html, /data-pricing-card="[^"]+"/g).length === 6, "/pricing: expected six cards");
+    const nodes = parsedJsonLd.flatMap((document) => document?.["@graph"] ?? [document]);
+    assert(nodes.length === 1 && nodes[0]?.["@type"] === "WebPage", "/pricing: wrong structured data");
   }
 
   if (productRoutes.has(pathname)) {
@@ -1105,14 +1144,14 @@ async function checkPage(pathname, titles) {
       assert(html.includes(`href="${englishCafePath}"`), `${pathname}: missing English café footer link`);
       assert(/<a\b[^>]*href="\/"[^>]*>כרטיסייה דיגיטלית לעסק<\/a>/.test(html), "/: protected footer product link changed");
       const visibleMain = textContent(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "");
-      for (const [term, ceiling] of [["כרטיסיות ניקוב דיגיטליות", 6], ["כרטיסיית ניקוב דיגיטלית", 4], ["כרטיס ניקוב דיגיטלי", 3], ["כרטיס ניקובים דיגיטלי", 3]]) {
+      for (const [term, ceiling] of [["כרטיסיות ניקוב דיגיטליות", 6], ["כרטיסיית ניקוב דיגיטלית", 6], ["כרטיס ניקוב דיגיטלי", 3], ["כרטיס ניקובים דיגיטלי", 3]]) {
         assert(visibleMain.split(term).length - 1 <= ceiling, `/: excessive visible use of ${term}`);
       }
       for (const image of ["/kartisiyat-nikuv-digitalit-wallet.jpg", "/kartisiyot-nikuv-digitaliyot-qr.jpg", "/kartis-nikuv-digitali.jpg"]) {
         assert(html.includes(encodeURIComponent(image)), `/: missing descriptive image ${image}`);
       }
     }
-    const contextualLink = /<a\b[^>]*href="\/customer-retention"[^>]*>איך לבחור מועדון לקוחות דיגיטלי לעסק<\/a>/.test(html);
+    const contextualLink = /<a\b[^>]*href="\/customer-retention"[^>]*>מועדון לקוחות דיגיטלי לעסקים קטנים<\/a>/.test(html);
     assert(contextualLink === (pathname === "/"), `${pathname}: homepage contextual link has wrong scope`);
   }
   if (pathname === "/about") {
@@ -1196,12 +1235,13 @@ async function run() {
       assert(sitemap.includes(`<loc>${expectedCanonical(route)}</loc>`), `sitemap: missing ${route}`);
     }
     const sitemapEntries = matches(sitemap, /<url>([\s\S]*?)<\/url>/g).map((match) => match[1]);
+    assert(sitemapEntries.length === 24, `sitemap: expected 24 routes, got ${sitemapEntries.length}`);
     for (const route of routes) {
       const canonical = expectedCanonical(route);
       const entry = sitemapEntries.find((candidate) => candidate.includes(`<loc>${canonical}</loc>`));
       const lastModified = entry?.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
       const expectedLastModified = sitemapLastModifiedByRoute.get(route) ?? (["/terms", "/privacy"].includes(route)
-        ? legalReleaseLastModified
+        ? (route === "/terms" ? termsLastModified : privacyLastModified)
         : route === "/customer-retention"
           ? customerRetentionLastModified
         : route === "/about"

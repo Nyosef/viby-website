@@ -251,8 +251,8 @@ test("the desktop homepage hero and every page ending offer a clear tap-to-call 
   await expect(page.locator(".v2-mobile-call-link")).toHaveCount(0);
   await expect(page.locator('.v2-final-cta a[href^="tel:"]')).toHaveAttribute("href", "tel:+972552639957");
   await expect(page.locator(".site-call-end-link")).toHaveAttribute("href", "tel:+972552639957");
-  await page.locator(".v2-trust-note").scrollIntoViewIfNeeded();
-  await expect(page.locator(".v2-trust-note")).toBeInViewport();
+  await page.locator(".v2-logo-viewport").scrollIntoViewIfNeeded();
+  await expect(page.locator(".v2-logo-viewport")).toBeInViewport();
 });
 
 test("blocked storage and throwing analytics do not break navigation or widget", async ({

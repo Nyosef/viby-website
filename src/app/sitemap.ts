@@ -4,6 +4,7 @@ import { legalDocuments } from "@/lib/legal-content";
 import { siteConfig } from "@/lib/site";
 import { blackFridayPath, getBlackFridayPresentation } from "@/lib/black-friday";
 import { editorialArticles } from "@/lib/editorial";
+import { seoReleaseDate } from "@/lib/seo-release";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/customer-retention`,
-      lastModified: "2026-11-18",
+      lastModified: seoReleaseDate,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteConfig.url}/pricing`,
+      lastModified: seoReleaseDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -51,13 +58,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/business-faq/printable-vs-digital-punch-card",
     ].map((path) => ({
       url: `${siteConfig.url}${path}`,
-      lastModified: path === "/business-faq" ? "2026-11-18" : r1LastModified,
+      lastModified: path === "/business-faq" ? "2026-11-18" : path === "/business-faq/free-digital-punch-card" ? seoReleaseDate : r1LastModified,
       changeFrequency: "monthly" as const,
       priority: path === "/business-faq" ? 0.7 : 0.65,
     })),
     {
       url: `${siteConfig.url}/industries/cafes`,
-      lastModified: "2026-10-26",
+      lastModified: seoReleaseDate,
       changeFrequency: "monthly",
       priority: 0.75,
       alternates: { languages: {
@@ -77,19 +84,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/industries/car-washes`,
-      lastModified: "2026-10-30",
+      lastModified: seoReleaseDate,
       changeFrequency: "monthly",
       priority: 0.75,
     },
     {
       url: `${siteConfig.url}/industries/bakeries`,
-      lastModified: "2026-10-30",
+      lastModified: seoReleaseDate,
       changeFrequency: "monthly",
       priority: 0.75,
     },
     {
       url: `${siteConfig.url}/industries/hair-salons`,
-      lastModified: "2026-10-30",
+      lastModified: seoReleaseDate,
       changeFrequency: "monthly",
       priority: 0.75,
     },

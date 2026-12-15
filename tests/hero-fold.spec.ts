@@ -62,11 +62,7 @@ test("homepage mobile hero keeps companies in the fold and preserves the full ph
       expect(reassuranceBox.y + reassuranceBox.height).toBeLessThanOrEqual((await page.locator(".v2-trust").boundingBox())!.y);
       expect(heroBottom).toBeLessThanOrEqual(height + 1);
       await expect(page.locator(".v2-logo-viewport")).toBeInViewport({ ratio: .99 });
-      await expect(page.locator(".v2-trust-note")).toBeInViewport({ ratio: .99 });
-      await expect(page.locator(".v2-trust-note .v2-mobile-only")).toHaveText("עסקים מקומיים משתמשים ב־Viby.");
-      const noteBox = (await page.locator(".v2-trust-note").boundingBox())!;
-      expect(noteBox.height).toBeLessThanOrEqual(21);
-      expect(noteBox.y + noteBox.height).toBeLessThanOrEqual(height + 1);
+      await expect(page.locator(".v2-trust-note")).toHaveCount(0);
     } else {
       const rewardBounds = (await page.locator(".punch-reward").boundingBox())!;
       const nfcBounds = (await page.locator(".v2-nfc-modern").boundingBox())!;

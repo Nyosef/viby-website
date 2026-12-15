@@ -73,7 +73,7 @@ const rotatingRewards = [
 ] as const;
 
 const homeDefinitionText =
-  "זו הגרסה בטלפון של כרטיסיית ״קנה תשעה, העשירי עלינו״. הלקוח מצטרף בסריקת QR, שומר את הכרטיסייה ב־Apple Wallet או Google Wallet, ועובד מורשה מוסיף ניקוב אחרי ביקור מזכה. בכרטיסיות ניקוב דיגיטליות הלקוח רואה כמה נשאר עד ההטבה והעסק רואה פעילות של לקוחות חוזרים. ב־Viby המחיר מתחיל ב־79 ₪ לחודש לכלי, והשירות הדיגיטלי מופעל תוך עד שלושה ימי עסקים לאחר קבלת פרטי העסק, ההרשאות והאישורים הדרושים.";
+  `כרטיסיית ניקוב דיגיטלית (כרטיס ניקוב דיגיטלי) היא הגרסה בטלפון של כרטיסיית ״קנה תשעה, העשירי עלינו״. הלקוח מצטרף בסריקת QR, שומר את הכרטיסייה ב־Apple Wallet או Google Wallet, ועובד מורשה מוסיף ניקוב אחרי ביקור מזכה. בכרטיסיות ניקוב דיגיטליות הלקוח רואה כמה נשאר עד ההטבה והעסק רואה פעילות של לקוחות חוזרים. ב־Viby המחיר מתחיל ב־${monthlyPrice("punch-card")} ₪ לחודש לכלי, והשירות הדיגיטלי מופעל תוך עד שלושה ימי עסקים לאחר קבלת פרטי העסק, ההרשאות והאישורים הדרושים.`;
 
 const serviceHeaderIcons: Record<ServiceId, string> = {
   "viby-up": "↗",
@@ -636,7 +636,7 @@ export function MultiServiceLanding({
   const priceHighlights = starterHighlights[activeId];
   const howSteps = isCompactHero ? [
     { title: "סורקים ומצטרפים", text: "הלקוח סורק את ה־QR בעסק ונרשם לכרטיסייה הדיגיטלית." },
-    { title: "שומרים ב־Wallet", text: "הכרטיסייה נשמרת ב־Apple Wallet או Google Wallet, לצד כרטיסי האשראי — בדיוק כמו שהלקוחות רגילים." },
+    { title: "שומרים ב־Apple Wallet וב־Google Wallet", text: "הכרטיסייה נשמרת ב־Apple Wallet או Google Wallet, לצד כרטיסי האשראי — בדיוק כמו שהלקוחות רגילים." },
     { title: "צוברים ומממשים", text: "הצוות מנקב בכל ביקור. משלימים את הכרטיסייה ומממשים את ההטבה בעסק." },
   ] : service.howItWorks;
   const whatsappUrl = useMemo(
@@ -844,33 +844,13 @@ export function MultiServiceLanding({
         {isCompactHero ? <HeroTrustStrip /> : null}
       </section>
 
-      {isCompactHero ? (
-        <div className="v2-home-answers">
-          <section className="v2-home-answer" aria-labelledby="digital-punch-card-definition">
-            <div className="v2-shell">
-              <h2 id="digital-punch-card-definition">מה זה כרטיס ניקוב דיגיטלי?</h2>
-              <div className="v2-home-answer-content">
-                <p><MixedDirectionText text={homeDefinitionText} /></p>
-                <figure className="v2-home-card-figure">
-                  <Image
-                    src="/kartis-nikuv-digitali.jpg"
-                    alt="כרטיס ניקוב דיגיטלי עם 7 מתוך 10 ניקובים"
-                    width={1200}
-                    height={840}
-                    sizes="(max-width: 760px) calc(100vw - 40px), 350px"
-                  />
-                  <figcaption>המחשה בלבד</figcaption>
-                </figure>
-              </div>
-            </div>
-          </section>
-          <section className="v2-home-answer" aria-labelledby="loyalty-or-prepaid">
-            <div className="v2-shell">
-              <h2 id="loyalty-or-prepaid">כרטיסיית הטבות או כרטיסייה ששולמה מראש?</h2>
-              <p>כרטיסיות ניקוב דיגיטליות יכולות לשרת שתי מטרות שונות. כרטיסיית הטבות מתגמלת קניות או ביקורים מזכים: הלקוח צובר ניקובים ומקבל הטבה. בכרטיסייה ששולמה מראש הלקוח קונה מספר שימושים, למשל עשרה שיעורים או עשר שטיפות, והצוות מפחית שימוש בכל ביקור. Viby תומכת גם בחבילות ביקורים ששולמו מראש. אם הלקוח קונה סכום כסף למימוש, זהו <Link href="/digital-wallet">כרטיס מתנה או יתרה דיגיטלית</Link> — מוצר נפרד. מנויים מוגדרים בהתאם לתנאי העסק.</p>
-            </div>
-          </section>
-        </div>
+      {activeId === "wallet" ? (
+        <section className="v2-section v2-gift-card-definition" aria-labelledby="gift-card-definition">
+          <div className="v2-shell">
+            <h2 id="gift-card-definition">גיפט קארד לעסק: כרטיס מתנה נטען בארנק הדיגיטלי</h2>
+            <p>גיפט קארד לעסק הוא כרטיס מתנה דיגיטלי עם יתרה שהלקוח קונה לעצמו או לאדם אחר. ב־Viby הלקוח משלם, מקבל את הכרטיס עם הבונוס ושומר אותו ב־Apple Wallet או Google Wallet עד המימוש בעסק.</p>
+          </div>
+        </section>
       ) : null}
 
       <div className="v2-story">
@@ -902,19 +882,25 @@ export function MultiServiceLanding({
                 <span className="v2-wallet-eyebrow-desktop">
                   {walletPromo.eyebrow}
                 </span>
-                <span className="v2-wallet-eyebrow-mobile">
+                <span className="v2-wallet-eyebrow-mobile" dir="rtl">
                   {walletPromo.mobileEyebrow}
                 </span>
               </span>
               <h2 id="wallet-promo-title">
-                <span className="v2-wallet-title-desktop">
-                  {walletPromo.title}
-                  <strong>{walletPromo.highlight}</strong>
-                </span>
-                <span className="v2-wallet-title-mobile">
-                  {walletPromo.mobileTitle}
-                  <strong>{walletPromo.highlight}</strong>
-                </span>
+                {activeId === "punch-card" ? (
+                  <>הכרטיסייה הדיגיטלית שלכם ישר ל־<strong>Apple Wallet ול־Google Wallet</strong></>
+                ) : (
+                  <>
+                    <span className="v2-wallet-title-desktop">
+                      {walletPromo.title}
+                      <strong>{walletPromo.highlight}</strong>
+                    </span>
+                    <span className="v2-wallet-title-mobile">
+                      {walletPromo.mobileTitle}
+                      <strong>{walletPromo.highlight}</strong>
+                    </span>
+                  </>
+                )}
               </h2>
               <p>{walletPromo.body}</p>
               <button
@@ -1085,6 +1071,35 @@ export function MultiServiceLanding({
 
         <ServiceDetail service={service} />
 
+        {isCompactHero ? (
+          <div className="v2-home-answers">
+            <section className="v2-home-answer" aria-labelledby="digital-punch-card-definition">
+              <div className="v2-shell">
+                <h2 id="digital-punch-card-definition">מה זה כרטיסיית ניקוב דיגיטלית?</h2>
+                <div className="v2-home-answer-content">
+                  <p><MixedDirectionText text={homeDefinitionText} /></p>
+                  <figure className="v2-home-card-figure">
+                    <Image
+                      src="/kartis-nikuv-digitali.jpg"
+                      alt="כרטיס ניקוב דיגיטלי עם 7 מתוך 10 ניקובים"
+                      width={1200}
+                      height={840}
+                      sizes="(max-width: 760px) calc(100vw - 40px), 350px"
+                    />
+                    <figcaption>המחשה בלבד</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </section>
+            <section className="v2-home-answer" aria-labelledby="loyalty-or-prepaid">
+              <div className="v2-shell">
+                <h2 id="loyalty-or-prepaid">כרטיסיית הטבות או כרטיסייה ששולמה מראש?</h2>
+                <p>כרטיסיות ניקוב דיגיטליות יכולות לשרת שתי מטרות שונות. כרטיסיית הטבות מתגמלת קניות או ביקורים מזכים: הלקוח צובר ניקובים ומקבל הטבה. בכרטיסייה ששולמה מראש הלקוח קונה מספר שימושים, למשל עשרה שיעורים או עשר שטיפות, והצוות מפחית שימוש בכל ביקור. Viby תומכת גם בחבילות ביקורים ששולמו מראש. אם הלקוח קונה סכום כסף למימוש, זהו <Link href="/digital-wallet">כרטיס מתנה או יתרה דיגיטלית</Link> — מוצר נפרד. מנויים מוגדרים בהתאם לתנאי העסק.</p>
+              </div>
+            </section>
+          </div>
+        ) : null}
+
         <BuyingGuideSection service={service} homeHeadings={homeHeadings} />
 
         <RelatedSolutions activeId={activeId} />
@@ -1167,8 +1182,9 @@ function RelatedSolutions({ activeId }: { activeId: ServiceId }) {
         {activeId === "punch-card" ? (
           <div className="v2-actions">
             <Link className="v2-button v2-button-ghost" href="/customer-retention">
-              איך לבחור מועדון לקוחות דיגיטלי לעסק
+              מועדון לקוחות דיגיטלי לעסקים קטנים
             </Link>
+            <Link className="v2-button v2-button-ghost" href="/viby-rate">כרטיס NFC לביקורות גוגל</Link>
           </div>
         ) : null}
       </div>
@@ -1298,6 +1314,7 @@ function BuyingGuideSection({ service, homeHeadings }: { service: ServiceContent
                 <p>
                   <MixedDirectionText text={faq.answer} />{" "}
                   {"link" in faq && faq.link ? <Link href={faq.link.href}>{faq.link.label}</Link> : null}
+                  {service.id === "punch-card" && faq.question === "מה ההבדל בין כרטיסיית ניקוב דיגיטלית לכרטיסיית נייר?" ? <> · <Link href="/why-customers-dont-return">למה לקוחות לא חוזרים לעסק</Link></> : null}
                 </p>
               </details>
             ))}
@@ -1362,10 +1379,6 @@ function HeroTrustStrip() {
           })}
         </div>
       </div>
-      <p className="v2-trust-note">
-        <span className="v2-desktop-only">עסקים מקומיים מתחומים שונים משתמשים ב־Viby כדי לגרום ללקוחות לחזור.</span>
-        <span className="v2-mobile-only">עסקים מקומיים משתמשים ב־<bdi>Viby</bdi>.</span>
-      </p>
     </section>
   );
 }

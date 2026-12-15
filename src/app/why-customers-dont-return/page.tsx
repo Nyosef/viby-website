@@ -13,7 +13,6 @@ export default function WhyCustomersDontReturnPage() {
       article={article}
       transition="לקוחות שחוזרים מתחילים בקשר טוב. כשחושבים בעידן של היום על איך להופיע בכל מערכות החיפוש המתקדמות שקיימות היום - יש פתרון כולל נוסף"
       showDivider
-      afterCta="תאריך הפרסום בקוד עדיין מוגדר ל־18 בנובמבר 2026; יש לעדכן אותו אם הפרסום בפועל יהיה מאוחר יותר."
     >
       <figure className={styles.leadImage}>
         <Image

@@ -3,15 +3,22 @@ import { legalDocuments } from "./legal-content";
 import { previousLegalDocuments } from "./legal-history";
 import { october2026LegalDocuments } from "./legal-history-2026-10-08";
 import { october19LegalDocuments } from "./legal-history-2026-10-19";
-import type { LegalDocumentKey } from "./legal-types";
+import { october21TermsDocument } from "./legal-history-2026-10-21";
+import type { LegalDocument, LegalDocumentKey } from "./legal-types";
 import { siteConfig } from "./site";
 
+// Oldest first. Terms and Privacy keep separate histories.
+const archivedVersions: Record<LegalDocumentKey, LegalDocument[]> = {
+  terms: [previousLegalDocuments.terms, october2026LegalDocuments.terms, october19LegalDocuments.terms, october21TermsDocument],
+  privacy: [previousLegalDocuments.privacy, october2026LegalDocuments.privacy, october19LegalDocuments.privacy],
+};
+
 export function legalVersions(key: LegalDocumentKey) {
-  return [previousLegalDocuments[key], october2026LegalDocuments[key], october19LegalDocuments[key], legalDocuments[key]];
+  return [...archivedVersions[key], legalDocuments[key]];
 }
 
 export function latestLegalArchive(key: LegalDocumentKey) {
-  return october19LegalDocuments[key];
+  return archivedVersions[key][archivedVersions[key].length - 1];
 }
 
 export function currentLegalDocument(key: LegalDocumentKey) {

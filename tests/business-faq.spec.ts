@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const faqRoutes = [
   { path: "/business-faq", h1: "שאלות נפוצות לבעלי עסקים: כרטיסיות ניקוב ומועדון לקוחות", title: "שאלות נפוצות על כרטיסיות ניקוב ומועדון לקוחות לעסק | וייבי Viby" },
-  { path: "/business-faq/free-digital-punch-card", h1: "האם אפשר לקבל כרטיסייה דיגיטלית בחינם?", title: "כרטיסייה דיגיטלית בחינם: אפשרויות, מגבלות ומחיר | וייבי Viby" },
+  { path: "/business-faq/free-digital-punch-card", h1: "האם אפשר לקבל כרטיסייה דיגיטלית בחינם?", title: "כרטיסיית ניקוב דיגיטלית בחינם? אפשרויות, מגבלות ומחיר | וייבי Viby" },
   { path: "/business-faq/printable-vs-digital-punch-card", h1: "כרטיסיית ניקוב להדפסה או דיגיטלית: מה עדיף לעסק?", title: "כרטיסיית ניקוב להדפסה או דיגיטלית? השוואה לעסק | וייבי Viby" },
 ] as const;
 
