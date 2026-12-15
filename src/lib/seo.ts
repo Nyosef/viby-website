@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { monthlyPrice } from "@/lib/commercial";
+import { seoReleaseDate } from "@/lib/seo-release";
 import type { ServiceId } from "@/lib/services";
 import { siteConfig } from "@/lib/site";
 
@@ -36,7 +38,7 @@ export const productSeoByService = {
     description:
       "כרטיסייה דיגיטלית לעסק שמחליפה כרטיס ניקוב מנייר, נשמרת ב־Apple Wallet או Google Wallet ועוזרת להחזיר לקוחות — בלי אפליקציה.",
     metadataDescription:
-      "כרטיסיות ניקוב דיגיטליות לעסק החל מ־79 ₪ לחודש: כרטיס ניקוב דיגיטלי שנשמר ב־Apple Wallet או Google Wallet, בלי אפליקציה ללקוחות. כרטיסייה דיגיטלית לעסק עם הקמה בליווי Viby.",
+      `כרטיסיות ניקוב דיגיטליות לעסק החל מ־${monthlyPrice("punch-card")} ₪ לחודש: כרטיס ניקוב דיגיטלי שנשמר ב־Apple Wallet או Google Wallet, בלי אפליקציה ללקוחות. כרטיסייה דיגיטלית לעסק עם הקמה בליווי Viby.`,
     primaryIntent: "כרטיסייה דיגיטלית לעסק",
     supportingIntents: [
       "כרטיס ניקוב דיגיטלי",
@@ -58,7 +60,7 @@ export const productSeoByService = {
       facts: "כמה עולה כרטיס ניקוב דיגיטלי?",
       comparison: "כרטיס ניקובים דיגיטלי או כרטיסיית נייר?",
     },
-    lastModified: "2026-11-18",
+    lastModified: seoReleaseDate,
   },
   "smart-wheel": {
     serviceId: "smart-wheel",
@@ -75,15 +77,16 @@ export const productSeoByService = {
       "QR",
     ],
     schemaId: "smart-wheel",
-    lastModified: "2026-10-08",
+    lastModified: seoReleaseDate,
   },
   wallet: {
     serviceId: "wallet",
     path: "/digital-wallet",
     title: "כרטיס מתנה דיגיטלי לעסק",
+    metadataTitle: "כרטיס מתנה דיגיטלי וגיפט קארד לעסק | וייבי Viby",
     internalLinkLabel: "כרטיס מתנה דיגיטלי לעסק",
     description:
-      "מערכת כרטיסי מתנה דיגיטליים לעסק: מוכרים מתנה או יתרה עם בונוס, ושומרים את הכרטיס ב־Apple Wallet או Google Wallet — בלי אפליקציה.",
+      "מערכת כרטיסי מתנה דיגיטליים וגיפט קארד לעסק: מוכרים מתנה או יתרה עם בונוס, ושומרים את הכרטיס ב־Apple Wallet או Google Wallet — בלי אפליקציה.",
     primaryIntent: "כרטיס מתנה דיגיטלי לעסק",
     supportingIntents: [
       "מערכת כרטיסי מתנה לעסק",
@@ -92,7 +95,7 @@ export const productSeoByService = {
       "Google Wallet",
     ],
     schemaId: "digital-wallet",
-    lastModified: "2026-10-08",
+    lastModified: seoReleaseDate,
   },
   "viby-up": {
     serviceId: "viby-up",
@@ -109,9 +112,12 @@ export const productSeoByService = {
     serviceId: "viby-rate",
     path: "/viby-rate",
     title: "כרטיס NFC לביקורות גוגל לעסק",
+    metadataTitle: "כרטיס NFC לביקורות גוגל לעסק – טאפ או QR | וייבי Viby",
     internalLinkLabel: "כרטיס NFC לביקורות גוגל",
     description:
       "כרטיס NFC לביקורות גוגל שמוביל לקוחות ישירות לעמוד הדירוג של העסק ומקצר את הדרך לביקורת אמיתית — בלי חיפוש ובלי הקלדה.",
+    metadataDescription:
+      `כרטיס NFC לביקורות גוגל לעסק: הלקוח מצמיד את הטלפון או סורק QR ומגיע ישר לכתיבת ביקורת ב־Google. החל מ־${monthlyPrice("viby-rate")} ₪ לחודש.`,
     primaryIntent: "כרטיס NFC לביקורות גוגל",
     supportingIntents: [
       "שלט NFC לביקורות גוגל",
@@ -119,7 +125,7 @@ export const productSeoByService = {
       "Google Reviews",
     ],
     schemaId: "viby-rate",
-    lastModified: "2026-10-08",
+    lastModified: seoReleaseDate,
   },
   "viby-tap": {
     serviceId: "viby-tap",
@@ -135,7 +141,7 @@ export const productSeoByService = {
       "QR לעסק",
     ],
     schemaId: "viby-tap",
-    lastModified: "2026-10-08",
+    lastModified: seoReleaseDate,
   },
 } as const satisfies Record<ServiceId, ProductSeo>;
 

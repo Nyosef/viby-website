@@ -22,6 +22,7 @@ export const punchCardSeoFaqs = [
   {
     question: "כמה עולה כרטיס ניקוב דיגיטלי לעסק?",
     answer: `החל מ־${punchCardPrice} ₪ לחודש לכלי, בהתחייבות ראשונית ל־${commercialTerms.initialMonths} חודשים (${punchCardPrice * commercialTerms.initialMonths} ₪ למנוי בתקופה הראשונה), ולאחר מכן חידוש חודשי. ההקמה הדיגיטלית בליווי Viby; שלט ממותג אחד כלול בהצטרפות לאחר אימות התשלום. ${commercialTerms.priceNotice} ${commercialTerms.delivery} תוספות מאושרות מתומחרות בנפרד.`,
+    link: { href: "/pricing", label: "לכל מחירי הכלים" },
   },
   {
     question: "איך עובדת כרטיסיית ניקוב דיגיטלית ביום־יום?",

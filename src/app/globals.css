@@ -4646,14 +4646,6 @@ details p {
   object-fit: contain;
 }
 
-.v2-trust-note {
-  margin: 1.5rem auto 0;
-  padding-inline: 1rem;
-  color: var(--v2-muted);
-  font-size: 0.95rem;
-  text-align: center;
-}
-
 .v2-wallet-promo {
   position: relative;
   padding: clamp(1.7rem, 3.2vw, 3rem) 0;
@@ -4719,6 +4711,24 @@ details p {
   font-size: clamp(2.8rem, 4.8vw, 5.4rem);
   line-height: 0.96;
   letter-spacing: -0.045em;
+}
+
+.v2-gift-card-definition {
+  background: #fff8fb;
+}
+
+.v2-gift-card-definition h2 {
+  max-width: 24ch;
+  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 3.3vw, 3rem);
+  line-height: 1.2;
+}
+
+.v2-gift-card-definition p {
+  max-width: 66ch;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
 }
 
 .v2-wallet-promo h2 strong {
@@ -7717,11 +7727,6 @@ details p {
   border-radius: 22px;
 }
 
-.landing-v2 .v2-trust-note {
-  margin-top: 2rem;
-  font-size: 1.05rem;
-}
-
 .landing-v2 .v2-section {
   padding-block: clamp(7rem, 11vw, 10rem);
 }
@@ -8275,12 +8280,6 @@ details p {
     height: 104px;
     padding: 0.7rem;
     border-radius: 18px;
-  }
-
-  .landing-v2 .v2-trust-note {
-    max-width: 340px;
-    margin-top: 1.4rem;
-    font-size: 0.92rem;
   }
 
   .landing-v2 .v2-section {

@@ -126,6 +126,14 @@ for (const industry of pages) {
   }
 }
 
+test("every Hebrew industry page links to pricing from its own content", async ({ request }) => {
+  for (const industry of pages) {
+    const html = await (await request.get(industry.path)).text();
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+    expect(main, industry.path).toMatch(/<a\b[^>]*href="\/pricing"[^>]*>למחיר/);
+  }
+});
+
 test("existing commercial pages still load with their original headings", async ({ request }) => {
   for (const [path, heading] of [
     ["/", "כרטיסיות ניקוב דיגיטליות לעסק"],
@@ -179,7 +187,7 @@ test("commercial footer groups the industry links and English cafe route", async
 test("cafe copy keeps pricing and links to its English version", async ({ page, request }) => {
   await page.goto("/industries/cafes");
   await expect(page.getByText("המחיר מתחיל ב־79 ₪ לחודש", { exact: false })).toBeVisible();
-  await expect(page.locator('main a[href="/customer-retention#pricing-title"]')).toBeVisible();
+  await expect(page.getByRole("link", { name: "למחירים ולתנאי המנוי" })).toBeVisible();
   await expect(page.getByText("כרטיסיית ניקוב דיגיטלית בית קפה עסק מערכת ישראל מחירים", { exact: false })).toHaveCount(0);
   await expect(page.locator(`main a[href="${englishCafePath}"]`)).toHaveCount(1);
   const english = await request.get(englishCafePath);

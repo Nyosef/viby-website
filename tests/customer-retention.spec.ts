@@ -26,7 +26,7 @@ test("customer-retention guide fits RTL mobile and desktop with accessible compa
     }
     await expect(page.locator("html")).toHaveAttribute("lang", "he-IL");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("מועדון לקוחות דיגיטלי לעסקים: בוחרים את הכלים שמתאימים לעסק שלכם");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("מועדון לקוחות דיגיטלי לעסקים קטנים: בוחרים את הכלים שמתאימים לעסק שלכם");
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 2 })).toHaveCount(9);
     await expect(page.locator("[data-retention-decision]")).toHaveCount(3);
@@ -67,7 +67,7 @@ test("guide product and incoming homepage links navigate without changing the he
   await setConsent(page, "denied");
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("כרטיסיות ניקוב דיגיטליות לעסק");
-  await page.getByRole("link", { name: "איך לבחור מועדון לקוחות דיגיטלי לעסק" }).click();
+  await page.getByRole("link", { name: "מועדון לקוחות דיגיטלי לעסקים קטנים" }).click();
   await expect(page).toHaveURL(/\/customer-retention$/);
   await page.locator('[data-retention-product][href="/smart-wheel"]').click();
   await expect(page).toHaveURL(/\/smart-wheel$/);

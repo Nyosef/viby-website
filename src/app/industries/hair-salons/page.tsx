@@ -83,6 +83,7 @@ export default function HairSalonsPage() {
       <section className={`${styles.finalSection} ${styles.shell}`} aria-labelledby="salon-contact">
         <h2 id="salon-contact">תנו סיבה לחזור לתספורת הבאה</h2>
         <p>ספרו לנו אילו שירותים לתגמל. נציג כרטיסייה וכללי ניקוב שמתאימים למספרה שלכם.</p>
+        <p><Link href="/pricing">למחירי הכלים ולתנאי המנוי</Link>.</p>
         <div className={styles.faqList}>
           <h3>שאלות נפוצות</h3>
           <details>

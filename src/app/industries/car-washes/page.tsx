@@ -87,6 +87,7 @@ export default function CarWashesPage() {
       <section className={`${styles.finalSection} ${styles.shell}`} aria-labelledby="wash-contact">
         <h2 id="wash-contact">תנו סיבה לחזור לשטיפה הבאה</h2>
         <p>ספרו לנו איך הצוות מאשר שטיפה שהושלמה ואיזו הטבה תתאים ללקוחות שלכם. נציג לכם דרך פשוטה להפעיל כרטיסיית ניקוב ולשמור את ההחלטה על הניקוב והמימוש בידי העובדים המורשים.</p>
+        <p><Link href="/pricing">למחירי הכלים ולתנאי המנוי</Link>.</p>
         <div className={styles.faqList}>
           <h3>שאלות נפוצות</h3>
           <details>

@@ -4,10 +4,10 @@ import { siteConfig } from "@/lib/site";
 
 // Set first-publication dates to the actual live dates if release is later than planned.
 // Keep the Black Friday first-publication date unchanged in future annual updates.
-const retentionFirstPublished = "2026-11-18";
-const blackFridayFirstPublished = "2026-11-18";
+const retentionFirstPublished = "2026-11-19";
+const blackFridayFirstPublished = "2026-11-19";
 // Update this alongside the Black Friday year-specific copy and metadata after a substantive refresh.
-const blackFridayContentModified = "2026-11-18";
+const blackFridayContentModified = "2026-11-19";
 
 export const editorialArticles = {
   retention: {

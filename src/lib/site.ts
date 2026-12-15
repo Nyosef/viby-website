@@ -21,8 +21,6 @@ export const siteConfig = {
   whatsappDisplay: "055-263-9957",
   instagramUrl: "https://www.instagram.com/viby.il/",
   linkedinUrl: "https://www.linkedin.com/company/vibyil/",
-  launchPrice: "49",
-  regularPrice: "49",
   keywords: [
     "מערכת לשימור לקוחות",
     "מערכת לשימור לקוחות לעסקים",

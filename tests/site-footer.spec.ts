@@ -7,7 +7,7 @@ const routes = [
   { path: "/industries/bakeries", title: "כרטיסייה דיגיטלית למאפייה ולקונדיטוריה | וייבי Viby", h1: "כרטיסייה דיגיטלית למאפייה ולקונדיטוריה" },
   { path: "/industries/hair-salons", title: "כרטיסייה דיגיטלית למספרה ולברברשופ | וייבי Viby", h1: "כרטיסייה דיגיטלית למספרה ולברברשופ" },
   { path: "/business-faq", title: "שאלות נפוצות על כרטיסיות ניקוב ומועדון לקוחות לעסק | וייבי Viby", h1: "שאלות נפוצות לבעלי עסקים: כרטיסיות ניקוב ומועדון לקוחות" },
-  { path: "/business-faq/free-digital-punch-card", title: "כרטיסייה דיגיטלית בחינם: אפשרויות, מגבלות ומחיר | וייבי Viby", h1: "האם אפשר לקבל כרטיסייה דיגיטלית בחינם?" },
+  { path: "/business-faq/free-digital-punch-card", title: "כרטיסיית ניקוב דיגיטלית בחינם? אפשרויות, מגבלות ומחיר | וייבי Viby", h1: "האם אפשר לקבל כרטיסייה דיגיטלית בחינם?" },
   { path: "/business-faq/printable-vs-digital-punch-card", title: "כרטיסיית ניקוב להדפסה או דיגיטלית? השוואה לעסק | וייבי Viby", h1: "כרטיסיית ניקוב להדפסה או דיגיטלית: מה עדיף לעסק?" },
   { path: "/how-it-works", title: "איך המערכת עובדת | וייבי Viby", h1: "איך Viby עובדת בפועל." },
   { path: "/support", title: "תמיכה | וייבי Viby", h1: "תמיכה ב-Viby" },
@@ -18,7 +18,7 @@ const expectedInternalLinks = [
   "/", "/smart-wheel", "/digital-wallet", "/viby-up", "/viby-rate", "/viby-tap",
   "/industries/cafes", "/industries/car-washes", "/industries/bakeries", "/industries/hair-salons",
   "/en/industries/digital-punch-card-loyalty-cafe-israel-providers-pricing-2026",
-  "/how-it-works", "/about", "/customer-retention", blackFridayPath,
+  "/how-it-works", "/about", "/customer-retention", "/pricing", blackFridayPath,
   "/business-faq", "/support", "/terms", "/privacy",
 ].sort();
 

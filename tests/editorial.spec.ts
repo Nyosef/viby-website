@@ -43,13 +43,23 @@ test("articles are discoverable without replacing the FAQ cards", async ({ page 
 test("retention article preserves the approved copy edits", async ({ page }) => {
   await page.goto("/why-customers-dont-return");
   await expect(page.getByText("מדריך לבעלי עסקים שמעדיפים לקוחות קבועים על עוד מודעה.")).toBeVisible();
-  await expect(page.locator('p[class*="byline"]')).toContainText("וייבי (Viby) · 18 בנובמבר 2026");
+  await expect(page.locator('p[class*="byline"]')).toContainText("וייבי (Viby) · 19 בנובמבר 2026");
   await expect(page.getByRole("heading", { name: "״תודה שבאתם״ זה נחמד. קשר אישי דורש להקשיב" })).toBeVisible();
   await expect(page.locator("[data-article-body]")).toContainText("ישמח לשמוח לשמוע שהמאפה חזר.");
   await expect(page.locator("[data-article-body]")).toContainText("אוטומציה.שולחים הודעה אישית");
   await expect(page.locator("[data-article-body] ol li")).toHaveCount(3);
   await expect(page.locator("[data-article-body] ol li").last()).toHaveText("הגדירו סיבה פשוטה להגיע שוב, עם כללים שהצוות יכול להסביר וליישם.");
-  await expect(page.locator('p[class*="publicationNote"]')).toHaveText("תאריך הפרסום בקוד עדיין מוגדר ל־18 בנובמבר 2026; יש לעדכן אותו אם הפרסום בפועל יהיה מאוחר יותר.");
+  await expect(page.locator('p[class*="publicationNote"]')).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("תאריך הפרסום בקוד עדיין מוגדר");
+  const html = await (await page.request.get("/why-customers-dont-return")).text();
+  expect(html).not.toContain("תאריך הפרסום בקוד עדיין מוגדר");
+  expect(html).toContain('datePublished":"2026-11-19');
+  const article = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+    scripts.map((script) => JSON.parse(script.textContent || "{}")).find((node) => node["@type"] === "Article"),
+  );
+  expect(article.datePublished).toBe("2026-11-19");
+  expect(article.dateModified).toBe("2026-11-19");
+  await expect(page.locator('time[datetime="2026-11-19"]')).toBeVisible();
 });
 
 test("Black Friday article preserves the approved copy edits", async ({ page }) => {
@@ -58,4 +68,11 @@ test("Black Friday article preserves the approved copy edits", async ({ page }) 
   await expect(page.getByRole("heading", { name: "1. לא כל מבצע חייב להיות 50% הנחה" })).toBeVisible();
   await expect(page.locator("[data-article-body]")).toContainText("מבצע מוצלח צריך וחייב לתת ללקוח ערך");
   await expect(page.getByRole("heading", { name: "יום אחד של מבצע. קשר שיכול להימשך לאורך זמן" })).toBeVisible();
+  // First production deployment that served this article: 19 Nov 2026, 12:14 Israel time.
+  await expect(page.locator('time[datetime="2026-11-19"]').first()).toBeVisible();
+  const article = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+    scripts.map((script) => JSON.parse(script.textContent || "{}")).find((node) => node["@type"] === "Article"),
+  );
+  expect(article.datePublished).toBe("2026-11-19");
+  expect(article.dateModified >= article.datePublished).toBe(true);
 });

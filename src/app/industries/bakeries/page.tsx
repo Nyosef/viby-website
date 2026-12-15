@@ -83,6 +83,7 @@ export default function BakeriesPage() {
       <section className={`${styles.finalSection} ${styles.shell}`} aria-labelledby="bakery-contact">
         <h2 id="bakery-contact">המאפייה שלכם יכולה לתת סיבה לחזור</h2>
         <p>ספרו לנו אילו קניות תרצו לתגמל. נציג כרטיסייה למאפייה עם הטבה וכללי צבירה שתבחרו.</p>
+        <p><Link href="/pricing">למחירי הכלים ולתנאי המנוי</Link>.</p>
         <div className={styles.faqList}>
           <h3>שאלות נפוצות</h3>
           <details>
